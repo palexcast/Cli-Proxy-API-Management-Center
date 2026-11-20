@@ -17,7 +17,7 @@ import { KimiQuotaBody } from '@/features/quota/providers/kimi/KimiQuotaBody';
 import { AntigravityQuotaBody } from '@/features/quota/providers/antigravity/AntigravityQuotaBody';
 import { PluginQuotaBody } from '@/features/quota/providers/plugin/PluginQuotaBody';
 import { QUOTA_CLASS_KEYS, bindQuotaClasses } from '@/features/quota/types';
-import { formatInstantShort } from '@/utils/quota';
+import { formatInstantCompact } from '@/utils/quota';
 import { DAY_MS, HOUR_MS } from '@/utils/time/durations';
 import type {
   AntigravityQuotaState,
@@ -135,14 +135,14 @@ describe('CodexQuotaBody', () => {
 
     expect(markup).toContain('08-02 18:00');
     expect(markup).toContain('quotaResetRelative');
-    expect(markup).toMatch(/3 hours/);
+    expect(markup).toContain('>3h<');
   });
 
   test('renders reset-credit expiry in local time with a countdown', () => {
     const markup = renderToStaticMarkup(createElement(CodexQuotaBody, { quota, classes }));
 
-    expect(markup).toContain(formatInstantShort(now + 11 * DAY_MS));
-    expect(markup).toMatch(/11 days/);
+    expect(markup).toContain(formatInstantCompact(now + 11 * DAY_MS, now, 'en'));
+    expect(markup).toContain('>11d<');
   });
 
   test('highlights a credit expiring within the final hour', () => {
@@ -229,9 +229,9 @@ describe('KimiQuotaBody', () => {
     };
     const markup = renderToStaticMarkup(createElement(KimiQuotaBody, { quota, classes }));
 
-    expect(markup).toContain(formatInstantShort(resetAtMs));
+    expect(markup).toContain(formatInstantCompact(resetAtMs, now, 'en'));
     expect(markup).toContain('quotaResetRelative');
-    expect(markup).toMatch(/3 hours/);
+    expect(markup).toContain('>3h<');
     expect(markup).not.toContain('resets in 3h');
   });
 });
@@ -263,8 +263,8 @@ describe('ClaudeQuotaBody', () => {
 
     expect(markup).toContain('08-02 17:00');
     expect(markup).toContain('08-06 04:00');
-    expect(markup).toMatch(/2 hours/);
-    expect(markup).toMatch(/4 days/);
+    expect(markup).toContain('>2h<');
+    expect(markup).toContain('>4d<');
   });
 });
 
