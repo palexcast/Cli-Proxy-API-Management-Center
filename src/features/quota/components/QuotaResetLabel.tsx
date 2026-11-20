@@ -1,5 +1,5 @@
 /**
- * `08-13 14:30 · in 11 days` — the absolute instant plus its countdown.
+ * `Sun 20:00 · 2d 7h` — the absolute instant plus its countdown.
  *
  * Shared by every provider body so the two halves can never drift apart in
  * markup or spacing. The separator lives in CSS (`.quotaResetRelative::before`)
