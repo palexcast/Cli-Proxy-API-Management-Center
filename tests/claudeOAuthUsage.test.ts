@@ -19,7 +19,7 @@ import {
 import {
   CLAUDE_PROFILE_URL,
   CLAUDE_USAGE_URL,
-  formatQuotaResetTime,
+  formatInstantCompact,
   getStatusFromError,
 } from '@/utils/quota';
 import { getQuotaCacheKey } from '@/utils/quota/identity';
@@ -409,7 +409,9 @@ describe('Claude usage snapshot rendering and retention', () => {
     expect(markup).toContain('iguana_necktie');
     expect(markup).toContain('$94.96 remaining');
     expect(markup).toContain('Spent $5.04 / Limit $100.00');
-    expect(markup).toContain(formatQuotaResetTime(fixture.iguana_necktie.resets_at));
+    expect(markup).toContain(
+      formatInstantCompact(Date.parse(fixture.iguana_necktie.resets_at), Date.now(), 'en')
+    );
     expect(markup).toContain('additional_credit_balance');
     expect(markup).toContain('$20.00 remaining');
     expect(markup).toContain('Spent $0.00 / Limit $20.00');
