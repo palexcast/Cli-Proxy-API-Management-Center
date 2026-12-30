@@ -83,7 +83,7 @@
 
 ## 部署
 
-如需自行构建单文件界面，使用 **Bun 1.4.3**：
+如需自行构建单文件界面，使用 **Bun 1.5.0**：
 
 ```bash
 bun install --frozen-lockfile
@@ -121,7 +121,7 @@ bun run dev
 | `bun run preview` | 本地预览构建产物 |
 | `bun run test` | 运行 Bun 测试 |
 | `bun run lint` | 运行 ESLint，警告不视为失败 |
-| `bun run type-check` | 运行 `tsc --noEmit` |
+| `bun run type-check` | 运行 `bun check` |
 | `bun run verify` | 运行测试、lint 与构建 |
 | `bun run format` | 使用 Prettier 格式化源文件 |
 

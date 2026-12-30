@@ -15,17 +15,17 @@ This is a React 19 + TypeScript + Vite management frontend for CLI Proxy API, no
 
 ## Build, Test, and Development Commands
 
-Use Bun; `package.json` pins `bun@1.4.3`, and CI uses Node.js 24. Keep dependency changes consistent with `bun.lock`; do not introduce another package manager's lockfile.
+Use Bun; `package.json` pins `bun@1.5.0`, and CI uses Node.js 24. Keep dependency changes consistent with `bun.lock`; do not introduce another package manager's lockfile.
 
 - `bun install --frozen-lockfile`: install locked dependencies.
 - `bun run dev`: start Vite at `http://localhost:5173` by default.
-- `bun run build`: TypeScript compilation followed by the production Vite build.
+- `bun run build`: type check with `bun check`, then the production Vite build.
 - `bun run preview`: serve the built output locally.
 - `bun run test`: run all Bun tests.
 - `bun test tests/apiError.test.ts`: example focused test run.
 - `bun run lint`: run ESLint over TypeScript/TSX files. Some rules emit warnings; the current command does not enforce zero warnings.
-- `bun run type-check`: run `tsc --noEmit`; the main TypeScript config includes `src`, not `tests`.
-- `bun run verify`: run tests, lint, and build (which includes TypeScript compilation).
+- `bun run type-check`: run `bun check` (Bun 1.5 or later); the main TypeScript config includes `src`, not `tests`.
+- `bun run verify`: run tests, lint, and build (which includes the type check).
 - `bun run format`: format all `src/**/*.{ts,tsx,css,scss}`. Prefer targeted formatting of changed files during routine work to avoid unrelated diffs.
 
 ## Deployment Constraints

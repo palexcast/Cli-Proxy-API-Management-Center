@@ -83,7 +83,7 @@ Supports **English, 简体中文, 繁體中文, and Русский**, with brows
 
 ## Deployment
 
-To build your own single-file UI, use **Bun 1.4.3**:
+To build your own single-file UI, use **Bun 1.5.0**:
 
 ```bash
 bun install --frozen-lockfile
@@ -121,7 +121,7 @@ Open `http://localhost:5173` and connect to your backend instance.
 | `bun run preview` | Serve the build locally |
 | `bun run test` | Run Bun tests |
 | `bun run lint` | Run ESLint; warnings are not treated as failures |
-| `bun run type-check` | Run `tsc --noEmit` |
+| `bun run type-check` | Run `bun check` |
 | `bun run verify` | Run tests, lint, and build |
 | `bun run format` | Format source files with Prettier |
 
